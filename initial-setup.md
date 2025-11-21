@@ -11,20 +11,29 @@
 ## Docker & Superset 설치
 두 공식 홈페이지의 설명에 따라 install_airflow.sh 작성
 - Docker : https://docs.docker.com/engine/install/ubuntu/#upgrade-docker-engine-1
-- Superset : https://airflow.apache.org/docs/apache-airflow/stable/howto/docker-compose/index.html](https://superset.apache.org/docs/6.0.0/installation/docker-compose
-sh 파일 실행
+- Superset : https://superset.apache.org/docs/6.0.0/installation/docker-compose
+
+### 1. sh 파일 실행
+로컬에 git clone을 하였다면, ```Installing Superset``` 단계는 주석처리 후 진행
 ```
 sh install_superset.sh
 ```
-docker/docker-init.sh 수정을 통해 아이디 및 비밀번호 변경
-
-Superset에서 Snowflake를 사용하기 위해 몇 가지 수정이 필요함
-./superset/docker 안에 requirements-local.txt 파일을 생성 후 두 줄 추가
+### 2. 설정 추가
+./superset/docker/docker-init.sh 수정을 통해 아이디 및 비밀번호 변경
+```
+38번째 줄
+ADMIN_PASSWORD="${ADMIN_PASSWORD:-yourpassword}"
+57번째 줄
+--username yourusername
+```
+Superset에서 Snowflake Database를 사용하기 위해 ./superset/docker/requirements-local.txt 파일을 생성 후 두 줄 추가
 ```
 snowflake-sqlalchemy
 snowflake-connector-python
 ```
-이후 build를 실행하는 docker compose 진행
+
+### 3. Superset 실행
+build를 실행하는 docker compose 진행
 ```
 sudo docker compose -f docker-compose-image-tag.yml up -d --build
 ```
